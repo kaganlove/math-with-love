@@ -8,6 +8,8 @@ import ExpressionPartsVisualizer from "../components/ExpressionPartsVisualizer";
 import WorksheetGenerator from "../components/WorksheetGenerator";
 import ExpressionCompoundVisualizer from "../components/ExpressionCompoundVisualizer";
 import ExpressionStructureVisualizer from "../components/ExpressionStructureVisualizer";
+import MathMishapsVideoCard from "../components/MathMishapsVideoCard";
+import { getMathMishapsVideo } from "../data/mathMishapsVideos";
 
 export default function Curriculum() {
 
@@ -85,6 +87,10 @@ export default function Curriculum() {
 
   const currentLevelData = curriculumLevels.find(l => l.id === activeLevel);
   const activeLesson = selectedLessonId ? getLessonById(selectedLessonId) : null;
+  const activeVideo = activeLesson
+    ? getMathMishapsVideo(selectedLessonId, activeLesson.ccss) ||
+      getMathMishapsVideo(activeLesson.id, activeLesson.ccss)
+    : null;
   const currentTestData = testPrepMappings[selectedTest];
 
   const isPaginated = activeLesson && !!activeLesson.pages;
@@ -213,42 +219,49 @@ export default function Curriculum() {
                                         
                                         {isExpanded && (
                                           <div className="sub-lessons-container pl-6 border-l-2 border-primary/20 mt-2 flex flex-col gap-2" style={{ paddingLeft: "1.5rem", borderLeftWidth: "2px", borderLeftColor: "var(--color-primary, #b31b1b)", display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "0.5rem" }}>
-                                            {lesson.subLessons.map((sub) => (
-                                              <button
-                                                key={sub.id}
-                                                onClick={() => handleLessonSelect(sub.id)}
-                                                className={`lesson-item-btn sub-lesson-item ${sub.hasContent ? "has-content" : ""}`}
-                                              >
-                                                <div className="lesson-info text-left">
-                                                  <div className="sub-bullet mr-2 text-primary font-bold" style={{ marginRight: "0.5rem", color: "var(--color-primary, #b31b1b)", fontWeight: "bold" }}>↳</div>
-                                                  <div>
-                                                    <span className="lesson-title-text text-sm">{sub.title}</span>
-                                                    {sub.ccss && (
-                                                      <span className="lesson-ccss-code-badge sub-badge">{sub.ccss}</span>
+                                            {lesson.subLessons.map((sub) => {
+                                              const subVideo = getMathMishapsVideo(sub.id, sub.ccss);
+                                              return (
+                                                <button
+                                                  key={sub.id}
+                                                  onClick={() => handleLessonSelect(sub.id)}
+                                                  className={`lesson-item-btn sub-lesson-item ${sub.hasContent || subVideo ? "has-content" : ""}`}
+                                                >
+                                                  <div className="lesson-info text-left">
+                                                    <div className="sub-bullet mr-2 text-primary font-bold" style={{ marginRight: "0.5rem", color: "var(--color-primary, #b31b1b)", fontWeight: "bold" }}>↳</div>
+                                                    <div>
+                                                      <span className="lesson-title-text text-sm">{sub.title}</span>
+                                                      {sub.ccss && (
+                                                        <span className="lesson-ccss-code-badge sub-badge">{sub.ccss}</span>
+                                                      )}
+                                                    </div>
+                                                  </div>
+                                                  <div className="lesson-meta text-xs">
+                                                    <span>{sub.duration || "25 mins"}</span>
+                                                    {subVideo && (
+                                                      <span className="badge-video text-[10px] px-1.5 py-0.5">🎬 Video</span>
+                                                    )}
+                                                    {sub.hasContent ? (
+                                                      <span className="badge-free text-[10px] px-1.5 py-0.5">Read Now</span>
+                                                    ) : (
+                                                      <span className="badge-soon text-[10px] px-1.5 py-0.5">Coming Soon</span>
                                                     )}
                                                   </div>
-                                                </div>
-                                                <div className="lesson-meta text-xs">
-                                                  <span>{sub.duration || "25 mins"}</span>
-                                                  {sub.hasContent ? (
-                                                    <span className="badge-free text-[10px] px-1.5 py-0.5">Read Now</span>
-                                                  ) : (
-                                                    <span className="badge-soon text-[10px] px-1.5 py-0.5">Coming Soon</span>
-                                                  )}
-                                                </div>
-                                              </button>
-                                            ))}
+                                                </button>
+                                              );
+                                            })}
                                           </div>
                                         )}
                                       </div>
                                     );
                                   }
 
+                                  const lessonVideo = getMathMishapsVideo(lesson.id, lesson.ccss);
                                   return (
                                     <button
                                       key={lesson.id}
                                       onClick={() => handleLessonSelect(lesson.id)}
-                                      className={`lesson-item-btn ${lesson.hasContent ? "has-content" : ""}`}
+                                      className={`lesson-item-btn ${lesson.hasContent || lessonVideo ? "has-content" : ""}`}
                                     >
                                       <div className="lesson-info">
                                         <BookOpen size={16} className="lesson-icon" />
@@ -262,6 +275,9 @@ export default function Curriculum() {
                                       <div className="lesson-meta">
                                         <Clock size={12} />
                                         <span>{lesson.duration}</span>
+                                        {lessonVideo && (
+                                          <span className="badge-video">🎬 Video</span>
+                                        )}
                                         {lesson.hasContent ? (
                                           <span className="badge-free">Read Now</span>
                                         ) : (
@@ -493,6 +509,10 @@ export default function Curriculum() {
                   <div className="lesson-intro">
                     <p dangerouslySetInnerHTML={{ __html: introductionToRender }} />
                   </div>
+
+                  {activeVideo && (
+                    <MathMishapsVideoCard video={activeVideo} lessonCcss={activeLesson.ccss} />
+                  )}
 
                   {activeLesson.id === "hsa-sse-1a" ? (
                     <div className="my-6">

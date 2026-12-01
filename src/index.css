@@ -3652,3 +3652,243 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+
+/* ==========================================================================
+   Math Mishaps Embedded Video Section & Directory Badge
+   ========================================================================== */
+.badge-video {
+  background-color: #fef2f2;
+  color: #dc2626;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  border: 1.5px solid #dc2626;
+  white-space: nowrap;
+}
+
+.math-mishaps-video-section {
+  margin-bottom: 3.5rem;
+}
+
+.math-mishaps-card {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 2rem;
+  align-items: center;
+  background-color: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: 3px 3px 0 0 var(--border-color);
+}
+
+@media (max-width: 768px) {
+  .math-mishaps-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
+}
+
+.math-mishaps-player-wrap {
+  width: 100%;
+  max-width: 270px;
+  aspect-ratio: 9 / 16;
+  background-color: #090d16;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 3px 3px 0 0 var(--border-color);
+}
+
+.math-mishaps-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.math-mishaps-poster-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.math-mishaps-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.math-mishaps-poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 13, 22, 0.15) 0%, rgba(9, 13, 22, 0.72) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: background 0.2s ease;
+}
+
+.math-mishaps-poster-link:hover .math-mishaps-poster-overlay {
+  background: linear-gradient(180deg, rgba(9, 13, 22, 0.25) 0%, rgba(9, 13, 22, 0.82) 100%);
+}
+
+.math-mishaps-play-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  border: 2.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+
+.math-mishaps-poster-link:hover .math-mishaps-play-circle {
+  transform: scale(1.08);
+}
+
+.math-mishaps-poster-cta {
+  font-size: 0.82rem;
+  font-weight: 800;
+  background-color: rgba(15, 23, 42, 0.9);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.math-mishaps-scheduled-box {
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  color: #f8fafc;
+  text-decoration: none;
+  background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+}
+
+.math-mishaps-scheduled-icon {
+  color: #60a5fa;
+  margin-bottom: 0.25rem;
+}
+
+.math-mishaps-scheduled-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.math-mishaps-scheduled-title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.math-mishaps-scheduled-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.math-mishaps-scheduled-sub {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  line-height: 1.45;
+  margin-top: 0.25rem;
+}
+
+.math-mishaps-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.math-mishaps-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.math-mishaps-ep-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1.5px solid #dc2626;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.math-mishaps-ccss-pill {
+  font-size: 0.75rem;
+  font-weight: 800;
+  background-color: var(--primary-glow);
+  color: var(--primary);
+  border: 1.5px solid var(--border-color);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.math-mishaps-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0.15rem 0 0;
+  line-height: 1.25;
+}
+
+.math-mishaps-subtitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+.math-mishaps-summary {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.math-mishaps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.math-mishaps-watch-btn,
+.math-mishaps-channel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+}
